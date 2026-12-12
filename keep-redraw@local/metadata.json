@@ -3,5 +3,5 @@
   "name": "Keep Redraw (165Hz flicker fix)",
   "description": "Keeps the screen redrawing so it never goes idle; prevents the brief black flash on i915 165Hz panels when the screen resumes from idle.",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
-  "session-modes": ["user", "unlock-dialog"]
+  "session-modes": ["user", "unlock-dialog", "gdm"]
 }

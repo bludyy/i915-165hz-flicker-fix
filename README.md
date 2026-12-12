@@ -64,6 +64,20 @@ HIGH_MODE=3072x1920@165.002
 LOW_MODE=3072x1920@60.001
 ```
 
+### Giriş ekranı (isteğe bağlı)
+
+Giriş ekranı (GDM) varsayılan olarak 60Hz'de açılır. Giriş ekranının da sizin ekran ayarınızla (ör. 165Hz) açılmasını ve Keep Redraw'ın orada da çalışmasını isterseniz şunu çalıştırın. Bu betik yalnızca Debian/Ubuntu'daki GDM için çalışır.
+
+```bash
+sudo ./install-login-screen.sh
+```
+
+Etkili olması için bilgisayarı yeniden başlatın. Kaldırmak için:
+
+```bash
+sudo ./install-login-screen.sh --uninstall
+```
+
 ### Kaldırma
 
 ```bash
@@ -140,6 +154,20 @@ To set the modes yourself, create `~/.config/refresh-by-power.conf`:
 ```bash
 HIGH_MODE=3072x1920@165.002
 LOW_MODE=3072x1920@60.001
+```
+
+### Login screen (optional)
+
+The login screen (GDM) starts at 60Hz by default. To make it use your display settings (e.g. 165Hz) and run Keep Redraw there too, run the script below. It works only with GDM on Debian/Ubuntu.
+
+```bash
+sudo ./install-login-screen.sh
+```
+
+Reboot for it to take effect. To remove:
+
+```bash
+sudo ./install-login-screen.sh --uninstall
 ```
 
 ### Uninstall
