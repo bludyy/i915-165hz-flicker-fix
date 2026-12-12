@@ -6,7 +6,7 @@ mkdir -p ~/.local/share/gnome-shell/extensions ~/.local/bin ~/.config/systemd/us
 cp -r "$EXT" ~/.local/share/gnome-shell/extensions/
 install -m 755 refresh-by-power.sh ~/.local/bin/refresh-by-power.sh
 
-# Uzantiyi bir sonraki oturumda etkinlestir / enable on next login
+# Enable the extension (takes effect on next login)
 if ! gnome-extensions enable "$EXT" 2>/dev/null; then
     cur=$(gsettings get org.gnome.shell enabled-extensions)
     case "$cur" in
@@ -21,4 +21,4 @@ if [[ $1 != --no-power-service ]]; then
     systemctl --user daemon-reload
     systemctl --user enable refresh-by-power.service
 fi
-echo "Kuruldu. Oturumu kapatip acin. / Installed. Log out and back in."
+echo "Installed. Log out and back in."

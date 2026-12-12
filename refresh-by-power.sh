@@ -1,9 +1,9 @@
 #!/bin/bash
-# Prizde: yuksek yenileme hizi + Keep Redraw acik.
-# Pilde : ~60Hz + Keep Redraw kapali (60Hz'de titreme olmaz, pil korunur).
-# On AC: high refresh + Keep Redraw on. On battery: ~60Hz + Keep Redraw off.
+# On AC: highest refresh rate + Keep Redraw on.
+# On battery: ~60Hz + Keep Redraw off (no flicker at 60Hz, saves battery).
+# Does nothing while an external monitor is connected.
 #
-# Istege bagli ayar / optional overrides: ~/.config/refresh-by-power.conf
+# Optional overrides: ~/.config/refresh-by-power.conf
 #   HIGH_MODE=3072x1920@165.002
 #   LOW_MODE=3072x1920@60.001
 EXT=keep-redraw@local
@@ -24,7 +24,7 @@ external_connected() {
     return 1
 }
 
-# Dahili ekranin mevcut cozunurlugundeki (VRR olmayan) modlar
+# Non-VRR modes at the internal panel's current resolution
 modes_for_current_res() {
     local cur res
     cur=$(gdctl show 2>/dev/null | awk '/Current mode/{getline; gsub(/.*──/,""); print; exit}')
@@ -56,18 +56,19 @@ apply() {
     [[ -z $mode ]] && return
     scale=$(gdctl show 2>/dev/null | awk '/Scale:/{print $NF; exit}')
     cmode=$(grep -oP '(?<=<colormode>)[^<]+' "${XDG_CONFIG_HOME:-$HOME/.config}/monitors.xml" 2>/dev/null | head -1)
-    # -P kullanilmaz: GNOME'un "degisiklikleri koru" penceresi cikmasin
+    # No -P (persistent): avoids GNOME's "Keep changes?" dialog
     [[ $want == bat ]] && gnome-extensions disable "$EXT"
     gdctl set -L --primary --scale "${scale:-1}" -M "$con" --mode "$mode" ${cmode:+--color-mode "$cmode"} || return
     [[ $want == ac ]] && gnome-extensions enable "$EXT"
     last=$want
-    echo "guc durumu / power: $want -> $mode"
+    echo "power: $want -> $mode"
 }
 
 if [[ $1 == --dry-run ]]; then
     pick_modes; echo "connector=$(internal_connector) high=$HIGH_MODE low=$LOW_MODE"; exit 0
 fi
 
+# Wait until GNOME Shell is ready
 until gdctl show >/dev/null 2>&1; do sleep 2; done
 apply
 gdbus monitor --system --dest org.freedesktop.UPower --object-path /org/freedesktop/UPower |

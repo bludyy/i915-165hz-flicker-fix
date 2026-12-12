@@ -3,8 +3,8 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-// Her karede 1 piksellik, gorunmez bir alani degistirir. Boylece ekran
-// hic bosta kalmaz ve bostan cikis anindaki kararma olusmaz.
+// Slightly changes an invisible 1-pixel dot on every frame, so the screen
+// never goes idle and the blink when resuming from idle never happens.
 export default class KeepRedraw extends Extension {
     enable() {
         this._dot = new St.Widget({

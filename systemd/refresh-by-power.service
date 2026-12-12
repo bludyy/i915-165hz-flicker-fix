@@ -1,5 +1,5 @@
 [Unit]
-Description=Pilde 60Hz, prizde 165Hz
+Description=60Hz on battery, high refresh rate on AC
 PartOf=graphical-session.target
 After=graphical-session.target
 

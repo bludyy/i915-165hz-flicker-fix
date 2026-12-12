@@ -5,4 +5,4 @@ rm -f ~/.config/systemd/user/refresh-by-power.service ~/.local/bin/refresh-by-po
 systemctl --user daemon-reload
 gnome-extensions disable "$EXT" 2>/dev/null
 rm -rf ~/.local/share/gnome-shell/extensions/$EXT
-echo "Kaldirildi. Oturumu kapatip acin. / Removed. Log out and back in."
+echo "Removed. Log out and back in."
