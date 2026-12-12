@@ -1,0 +1,7 @@
+{
+  "uuid": "keep-redraw@local",
+  "name": "Keep Redraw (165Hz flicker fix)",
+  "description": "Ekrani hic bosta birakmadan surekli yeniler; i915 + 165Hz panelde bostan cikista olusan anlik kararmayi onler.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "session-modes": ["user", "unlock-dialog"]
+}
